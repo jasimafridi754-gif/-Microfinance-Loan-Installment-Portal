@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Management{% endblock %}
+
+{% block content %}
+
+<h1>Customer Management</h1>
+
+<p>Register, search and manage customers.</p>
+
+<a href="{{ url_for('add_customer') }}" class="button">
+    + Add New Customer
+</a>
+
+<section class="panel">
+
+    <form method="GET" class="search-form">
+
+        <input type="text"
+               name="search"
+               placeholder="Search by name, CNIC or phone"
+               value="{{ search or '' }}">
+
+        <button type="submit">
+            Search
+        </button>
+
+        <a href="{{ url_for('customers') }}"
+           class="button">
+            Reset
+        </a>
+
+    </form>
+
+    <p>Total Customers: {{ records|length }}</p>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>CNIC</th>
+                    <th>Phone</th>
+                    <th>Occupation</th>
+                    <th>Monthly Income</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for row in records %}
+
+                <tr>
+
+                    <td>{{ row.CustomerID }}</td>
+
+                    <td>{{ row.FullName }}</td>
+
+                    <td>{{ row.CNIC }}</td>
+
+                    <td>{{ row.Phone }}</td>
+
+                    <td>{{ row.Occupation or '-' }}</td>
+
+                    <td>
+                        Rs. {{ "{:,.2f}".format(row.MonthlyIncome) }}
+                    </td>
+
+                    <td>
+
+                        <a class="button"
+                           href="{{ url_for(
+                               'edit_customer',
+                               customer_id=row.CustomerID
+                           ) }}">
+                            Edit
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="7">
+                        No customers found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

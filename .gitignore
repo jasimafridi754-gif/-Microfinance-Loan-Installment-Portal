@@ -1,0 +1,31 @@
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# SQL Server database files
+*.bak
+*.mdf
+*.ldf
+*.trn
+
+# Logs
+*.log
+
+# Editor settings
+.vscode/
+
+# Temporary files
+*.tmp
+
+# Development backups
+documentation/app_before_*.py
+documentation/db_before_*.py

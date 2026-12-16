@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}Record Payment{% endblock %}
+
+{% block content %}
+
+<h1>Record Installment Payment</h1>
+
+<section class="panel">
+
+    <h2>{{ installment.CustomerName }}</h2>
+
+    <div class="form-grid">
+
+        <div>
+
+            <p>Loan ID</p>
+
+            <strong>{{ installment.LoanID }}</strong>
+
+        </div>
+
+        <div>
+
+            <p>Installment Number</p>
+
+            <strong>
+                {{ installment.InstallmentNumber }}
+            </strong>
+
+        </div>
+
+        <div>
+
+            <p>Total Installment Amount</p>
+
+            <strong>
+                Rs. {{ installment.InstallmentAmount }}
+            </strong>
+
+        </div>
+
+        <div>
+
+            <p>Already Paid</p>
+
+            <strong>
+                Rs. {{ installment.PaidAmount }}
+            </strong>
+
+        </div>
+
+    </div>
+
+    <div class="calculation-box">
+
+        <h3>Remaining Installment Balance</h3>
+
+        <h2>
+            Rs. {{ "{:,.2f}".format(
+                installment.RemainingAmount
+            ) }}
+        </h2>
+
+    </div>
+
+</section>
+
+<section class="panel">
+
+    <form method="POST">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token }}">
+
+        <div class="form-grid">
+
+            <div>
+
+                <label for="payment_amount">
+                    Payment Amount (PKR) *
+                </label>
+
+                <input type="number"
+                       id="payment_amount"
+                       name="payment_amount"
+                       min="0.01"
+                       max="{{ installment.RemainingAmount }}"
+                       step="0.01"
+                       value="{{ request.form.get(
+                           'payment_amount',
+                           installment.RemainingAmount
+                       ) }}"
+                       required>
+
+            </div>
+
+            <div>
+
+                <label for="payment_method">
+                    Payment Method *
+                </label>
+
+                <select name="payment_method"
+                        id="payment_method"
+                        required>
+
+                    <option value="">Select Method</option>
+
+                    {% for method in [
+                        'Cash',
+                        'Bank Transfer',
+                        'EasyPaisa',
+                        'JazzCash'
+                    ] %}
+
+                    <option value="{{ method }}"
+                        {% if request.form.get(
+                            'payment_method'
+                        ) == method %}
+                            selected
+                        {% endif %}>
+
+                        {{ method }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <label for="transaction_reference">
+            Transaction Reference
+        </label>
+
+        <input type="text"
+               name="transaction_reference"
+               id="transaction_reference"
+               value="{{ reference }}"
+               maxlength="100"
+               readonly
+               required>
+
+        <label for="remarks">Remarks</label>
+
+        <textarea name="remarks"
+                  id="remarks"
+                  rows="3"
+                  maxlength="255">{{ request.form.get(
+                      'remarks', ''
+                  ) }}</textarea>
+
+        <div class="form-actions">
+
+            <button type="submit"
+                    class="success-button">
+
+                Confirm Payment
+
+            </button>
+
+            <a href="{{ url_for('installments') }}"
+               class="button">
+
+                Cancel
+
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

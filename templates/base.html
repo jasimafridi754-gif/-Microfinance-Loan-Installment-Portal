@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}Microfinance Portal{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+{% if session.get('user_id') %}
+
+<aside class="sidebar">
+
+    <h2>Microfinance</h2>
+    <p>Management Portal</p>
+
+    <nav>
+
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+
+        <a href="{{ url_for('customers') }}">Customers</a>
+
+        <a href="{{ url_for('loans') }}">Loans</a>
+
+        <a href="{{ url_for('installments') }}">Installments</a>
+
+        <a href="{{ url_for('payments') }}">Payments</a>
+
+        <a href="{{ url_for('reports') }}">Reports</a>
+
+        <a href="{{ url_for('audit_logs') }}">Audit Logs</a>
+
+    </nav>
+
+    <form method="POST"
+          action="{{ url_for('logout') }}">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token }}">
+
+        <button class="logout-button" type="submit">
+            Logout
+        </button>
+
+    </form>
+
+</aside>
+
+{% endif %}
+
+<main class="{% if session.get('user_id') %}main-content{% else %}login-page{% endif %}">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% for category, message in messages %}
+
+            <div class="alert {{ category }}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

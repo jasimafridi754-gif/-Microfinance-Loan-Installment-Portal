@@ -1,0 +1,49 @@
+<div class="table-wrapper">
+
+    {% if records %}
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                {% for column in records[0].keys() %}
+
+                <th>{{ column }}</th>
+
+                {% endfor %}
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for row in records %}
+
+            <tr>
+
+                {% for value in row.values() %}
+
+                <td>
+                    {{ value if value is not none else '-' }}
+                </td>
+
+                {% endfor %}
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <p>No records found.</p>
+
+    {% endif %}
+
+</div>

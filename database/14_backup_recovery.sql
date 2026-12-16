@@ -1,0 +1,9 @@
+USE MicrofinanceDB;
+GO
+
+CHECKPOINT;
+GO
+
+SELECT
+    'CHECKPOINT COMPLETED' AS Result,
+    SYSDATETIME() AS ExecutionTime;

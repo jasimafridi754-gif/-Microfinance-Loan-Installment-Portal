@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block title %}New Loan Application{% endblock %}
+
+{% block content %}
+
+<h1>New Loan Application</h1>
+
+<p>Select a customer and enter the loan information.</p>
+
+<section class="panel">
+
+    <form method="POST">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token }}">
+
+        <div class="form-grid">
+
+            <div>
+
+                <label for="customer_id">Customer *</label>
+
+                <select name="customer_id"
+                        id="customer_id"
+                        required>
+
+                    <option value="">Select Customer</option>
+
+                    {% for customer in customers %}
+
+                    <option value="{{ customer.CustomerID }}"
+                        {% if request.form.get('customer_id') ==
+                              customer.CustomerID|string %}
+                            selected
+                        {% endif %}>
+
+                        {{ customer.FullName }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div>
+
+                <label for="loan_type_id">Loan Type *</label>
+
+                <select name="loan_type_id"
+                        id="loan_type_id"
+                        required>
+
+                    <option value="">Select Loan Type</option>
+
+                    {% for loan_type in loan_types %}
+
+                    <option
+
+                        value="{{ loan_type.LoanTypeID }}"
+
+                        data-rate="{{ loan_type.InterestRate }}"
+
+                        data-min="{{ loan_type.MinimumAmount }}"
+
+                        data-max="{{ loan_type.MaximumAmount }}"
+
+                        data-duration="{{ loan_type.MaximumDuration }}"
+
+                        {% if request.form.get('loan_type_id') ==
+                              loan_type.LoanTypeID|string %}
+                            selected
+                        {% endif %}>
+
+                        {{ loan_type.TypeName }}
+                        ({{ loan_type.InterestRate }}%)
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div>
+
+                <label for="principal_amount">
+                    Loan Amount (PKR) *
+                </label>
+
+                <input type="number"
+                       name="principal_amount"
+                       id="principal_amount"
+                       min="0.01"
+                       step="0.01"
+                       value="{{ request.form.get(
+                           'principal_amount', ''
+                       ) }}"
+                       required>
+
+            </div>
+
+            <div>
+
+                <label for="duration_months">
+                    Duration (Months) *
+                </label>
+
+                <input type="number"
+                       name="duration_months"
+                       id="duration_months"
+                       min="1"
+                       step="1"
+                       value="{{ request.form.get(
+                           'duration_months', ''
+                       ) }}"
+                       required>
+
+            </div>
+
+        </div>
+
+        <label for="purpose">Loan Purpose *</label>
+
+        <textarea name="purpose"
+                  id="purpose"
+                  rows="4"
+                  maxlength="255"
+                  required>{{ request.form.get(
+                      'purpose', ''
+                  ) }}</textarea>
+
+        <div class="calculation-box">
+
+            <h3>Estimated Loan Calculation</h3>
+
+            <p id="loan_limits">
+                Select a loan type to see its limits.
+            </p>
+
+            <p>
+                Interest Rate:
+                <strong id="interest_rate">0%</strong>
+            </p>
+
+            <p>
+                Total Interest:
+                <strong id="total_interest">Rs. 0.00</strong>
+            </p>
+
+            <p>
+                Total Payable:
+                <strong id="total_payable">Rs. 0.00</strong>
+            </p>
+
+            <p>
+                Estimated Monthly Installment:
+                <strong id="monthly_installment">
+                    Rs. 0.00
+                </strong>
+            </p>
+
+        </div>
+
+        <div class="form-actions">
+
+            <button type="submit">
+                Submit Loan Application
+            </button>
+
+            <a href="{{ url_for('loans') }}" class="button">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Installments{% endblock %}
+
+{% block content %}
+
+<h1>Installment Management</h1>
+
+<p>Monitor and collect customer installment payments.</p>
+
+<section class="panel">
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Loan ID</th>
+                    <th>Customer</th>
+                    <th>Number</th>
+                    <th>Due Date</th>
+                    <th>Amount</th>
+                    <th>Paid</th>
+                    <th>Remaining</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for row in records %}
+
+                <tr>
+
+                    <td>{{ row.InstallmentID }}</td>
+
+                    <td>{{ row.LoanID }}</td>
+
+                    <td>{{ row.CustomerName }}</td>
+
+                    <td>{{ row.InstallmentNumber }}</td>
+
+                    <td>{{ row.DueDate }}</td>
+
+                    <td>
+                        {{ "{:,.2f}".format(row.InstallmentAmount) }}
+                    </td>
+
+                    <td>
+                        {{ "{:,.2f}".format(row.PaidAmount) }}
+                    </td>
+
+                    <td>
+                        {{ "{:,.2f}".format(row.RemainingAmount) }}
+                    </td>
+
+                    <td>
+
+                        <span class="status
+                            {{ row.PaymentStatus|lower|replace(' ', '-') }}">
+
+                            {{ row.PaymentStatus }}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        {% if row.RemainingAmount > 0 %}
+
+                        <a class="button"
+                           href="{{ url_for(
+                               'record_payment',
+                               installment_id=row.InstallmentID
+                           ) }}">
+                            Record Payment
+                        </a>
+
+                        {% else %}
+
+                        <span class="status paid">
+                            Fully Paid
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="10">
+                        No installments found.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

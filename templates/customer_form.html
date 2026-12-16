@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}{{ form_title }}{% endblock %}
+
+{% block content %}
+
+<h1>{{ form_title }}</h1>
+
+<p>Enter the customer information below.</p>
+
+<a href="{{ url_for('customers') }}" class="button">
+    Back to Customers
+</a>
+
+<section class="panel">
+
+    <form method="POST">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token }}">
+
+        <div class="form-grid">
+
+            <div>
+                <label for="full_name">Full Name *</label>
+
+                <input type="text"
+                       name="full_name"
+                       id="full_name"
+                       maxlength="100"
+                       value="{{ customer.FullName or '' }}"
+                       placeholder="Enter full name"
+                       required>
+            </div>
+
+            <div>
+                <label for="cnic">CNIC *</label>
+
+                <input type="text"
+                       name="cnic"
+                       id="cnic"
+                       maxlength="13"
+                       pattern="[0-9]{13}"
+                       value="{{ customer.CNIC or '' }}"
+                       placeholder="Enter 13-digit CNIC"
+                       required>
+            </div>
+
+            <div>
+                <label for="phone">Phone Number *</label>
+
+                <input type="tel"
+                       name="phone"
+                       id="phone"
+                       maxlength="20"
+                       value="{{ customer.Phone or '' }}"
+                       placeholder="03001234567"
+                       required>
+            </div>
+
+            <div>
+                <label for="email">Email Address</label>
+
+                <input type="email"
+                       name="email"
+                       id="email"
+                       maxlength="100"
+                       value="{{ customer.Email or '' }}"
+                       placeholder="customer@example.com">
+            </div>
+
+            <div>
+                <label for="occupation">Occupation</label>
+
+                <input type="text"
+                       name="occupation"
+                       id="occupation"
+                       maxlength="100"
+                       value="{{ customer.Occupation or '' }}"
+                       placeholder="Enter occupation">
+            </div>
+
+            <div>
+                <label for="monthly_income">
+                    Monthly Income (PKR) *
+                </label>
+
+                <input type="number"
+                       name="monthly_income"
+                       id="monthly_income"
+                       min="0"
+                       step="0.01"
+                       value="{{ customer.get('MonthlyIncome', '') }}"
+                       placeholder="Enter monthly income"
+                       required>
+            </div>
+
+        </div>
+
+        <label for="address">Address *</label>
+
+        <textarea name="address"
+                  id="address"
+                  rows="4"
+                  maxlength="255"
+                  placeholder="Enter complete address"
+                  required>{{ customer.Address or '' }}</textarea>
+
+        <div class="form-actions">
+
+            <button type="submit">
+                Save Customer
+            </button>
+
+            <a href="{{ url_for('customers') }}"
+               class="button">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

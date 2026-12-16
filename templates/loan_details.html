@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+
+{% block title %}Loan Details{% endblock %}
+
+{% block content %}
+
+<h1>Loan Details #{{ loan.LoanID }}</h1>
+
+<a href="{{ url_for('loans') }}" class="button">
+    Back to Loans
+</a>
+
+<section class="panel">
+
+    <h2>{{ loan.CustomerName }}</h2>
+
+    <div class="form-grid">
+
+        <div>
+
+            <p>Loan Type</p>
+
+            <strong>{{ loan.LoanType }}</strong>
+
+        </div>
+
+        <div>
+
+            <p>Status</p>
+
+            <span class="status {{ loan.Status|lower }}">
+                {{ loan.Status }}
+            </span>
+
+        </div>
+
+        <div>
+
+            <p>Principal Amount</p>
+
+            <strong>
+                Rs. {{ "{:,.2f}".format(loan.PrincipalAmount) }}
+            </strong>
+
+        </div>
+
+        <div>
+
+            <p>Interest Rate</p>
+
+            <strong>{{ loan.InterestRate }}%</strong>
+
+        </div>
+
+        <div>
+
+            <p>Duration</p>
+
+            <strong>{{ loan.DurationMonths }} Months</strong>
+
+        </div>
+
+        <div>
+
+            <p>Total Payable</p>
+
+            <strong>
+                Rs. {{ "{:,.2f}".format(loan.TotalPayable) }}
+            </strong>
+
+        </div>
+
+        <div>
+
+            <p>Application Date</p>
+
+            <strong>{{ loan.ApplicationDate }}</strong>
+
+        </div>
+
+        <div>
+
+            <p>Approval Date</p>
+
+            <strong>{{ loan.ApprovalDate or '-' }}</strong>
+
+        </div>
+
+    </div>
+
+    <p>Loan Purpose</p>
+
+    <strong>{{ loan.Purpose }}</strong>
+
+    {% if loan.Status == 'Pending' %}
+
+    <div class="form-actions">
+
+        <form method="POST"
+              action="{{ url_for(
+                  'approve_loan',
+                  loan_id=loan.LoanID
+              ) }}"
+              onsubmit="return confirm(
+                  'Approve this loan and generate installments?'
+              )">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token }}">
+
+            <button type="submit" class="success-button">
+                Approve Loan
+            </button>
+
+        </form>
+
+        <form method="POST"
+              action="{{ url_for(
+                  'reject_loan',
+                  loan_id=loan.LoanID
+              ) }}"
+              onsubmit="return confirm('Reject this loan?')">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token }}">
+
+            <button type="submit" class="danger-button">
+                Reject Loan
+            </button>
+
+        </form>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% if balance %}
+
+<section class="panel">
+
+    <h2>Payment Summary</h2>
+
+    <div class="dashboard-grid">
+
+        <div class="stat-card">
+
+            <p>Total Payable</p>
+
+            <h2>
+                Rs. {{ "{:,.2f}".format(balance.TotalPayable) }}
+            </h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <p>Total Paid</p>
+
+            <h2>
+                Rs. {{ "{:,.2f}".format(balance.TotalPaid) }}
+            </h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <p>Outstanding Balance</p>
+
+            <h2>
+                Rs. {{ "{:,.2f}".format(
+                    balance.OutstandingBalance
+                ) }}
+            </h2>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+<section class="panel">
+
+    <h2>Installment Schedule</h2>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Number</th>
+                    <th>Due Date</th>
+                    <th>Amount</th>
+                    <th>Paid</th>
+                    <th>Remaining</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for row in installments %}
+
+                <tr>
+
+                    <td>{{ row.InstallmentNumber }}</td>
+
+                    <td>{{ row.DueDate }}</td>
+
+                    <td>{{ row.InstallmentAmount }}</td>
+
+                    <td>{{ row.PaidAmount }}</td>
+
+                    <td>{{ row.RemainingAmount }}</td>
+
+                    <td>{{ row.PaymentStatus }}</td>
+
+                    <td>
+
+                        {% if row.RemainingAmount > 0
+                              and loan.Status in ['Approved', 'Active'] %}
+
+                        <a class="button"
+                           href="{{ url_for(
+                               'record_payment',
+                               installment_id=row.InstallmentID
+                           ) }}">
+                            Pay
+                        </a>
+
+                        {% else %}
+
+                        -
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="7">
+                        No installments generated yet.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

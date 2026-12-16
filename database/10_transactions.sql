@@ -1,0 +1,17 @@
+USE MicrofinanceDB;
+GO
+
+BEGIN TRANSACTION;
+
+UPDATE Customers
+SET MonthlyIncome = 55000
+WHERE CNIC = '0000000000001';
+
+COMMIT TRANSACTION;
+
+SELECT
+    CustomerID,
+    FullName,
+    MonthlyIncome
+FROM Customers
+WHERE CNIC = '0000000000001';

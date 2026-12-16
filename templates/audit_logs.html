@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Audit Logs{% endblock %}
+
+{% block content %}
+
+<h1>Database Audit Logs</h1>
+
+<p>Automatically recorded database activities.</p>
+
+<section class="panel">
+
+    {% include "_table.html" %}
+
+</section>
+
+{% endblock %}

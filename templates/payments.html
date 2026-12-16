@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Payment History{% endblock %}
+
+{% block content %}
+
+<h1>Payment History</h1>
+
+<p>View all recorded customer installment payments.</p>
+
+<a href="{{ url_for('installments') }}" class="button">
+    + Record New Payment
+</a>
+
+<section class="panel">
+
+    <p>Total Payment Records: {{ records|length }}</p>
+
+    {% include "_table.html" %}
+
+</section>
+
+{% endblock %}

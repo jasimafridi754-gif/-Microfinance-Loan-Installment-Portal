@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Administrator Login{% endblock %}
+
+{% block content %}
+
+<div class="login-card">
+
+    <h1>Microfinance Portal</h1>
+
+    <p>Administrator Login</p>
+
+    <form method="POST">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token }}">
+
+        <label for="username">Username</label>
+
+        <input type="text"
+               id="username"
+               name="username"
+               placeholder="Enter username"
+               autocomplete="username"
+               required>
+
+        <label for="password">Password</label>
+
+        <input type="password"
+               id="password"
+               name="password"
+               placeholder="Enter password"
+               autocomplete="current-password"
+               required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <small>
+        Microfinance Loan and Installment Portal
+    </small>
+
+</div>
+
+{% endblock %}

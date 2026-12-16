@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Loan Management{% endblock %}
+
+{% block content %}
+
+<h1>Loan Management</h1>
+
+<p>Create and manage customer loan applications.</p>
+
+<a href="{{ url_for('add_loan') }}" class="button">
+    + New Loan Application
+</a>
+
+<section class="panel">
+
+    <form method="GET" class="search-form">
+
+        <select name="status">
+
+            <option value="">All Statuses</option>
+
+            {% for item in [
+                'Pending',
+                'Approved',
+                'Active',
+                'Completed',
+                'Rejected'
+            ] %}
+
+            <option value="{{ item }}"
+                {% if status == item %}selected{% endif %}>
+                {{ item }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">Filter</button>
+
+        <a href="{{ url_for('loans') }}" class="button">
+            Reset
+        </a>
+
+    </form>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Loan ID</th>
+                    <th>Customer</th>
+                    <th>Loan Type</th>
+                    <th>Principal</th>
+                    <th>Interest</th>
+                    <th>Months</th>
+                    <th>Total Payable</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for row in records %}
+
+                <tr>
+
+                    <td>{{ row.LoanID }}</td>
+
+                    <td>{{ row.CustomerName }}</td>
+
+                    <td>{{ row.LoanType }}</td>
+
+                    <td>
+                        Rs. {{ "{:,.2f}".format(row.PrincipalAmount) }}
+                    </td>
+
+                    <td>{{ row.InterestRate }}%</td>
+
+                    <td>{{ row.DurationMonths }}</td>
+
+                    <td>
+                        Rs. {{ "{:,.2f}".format(row.TotalPayable) }}
+                    </td>
+
+                    <td>
+                        <span class="status {{ row.Status|lower }}">
+                            {{ row.Status }}
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <a class="button"
+                           href="{{ url_for(
+                               'loan_details',
+                               loan_id=row.LoanID
+                           ) }}">
+                            View Details
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="9">No loans found.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

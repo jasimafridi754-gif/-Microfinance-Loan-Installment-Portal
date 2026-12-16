@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+
+<h1>Financial Reports</h1>
+
+<section class="panel">
+
+    <h2>Loan Outstanding Balances</h2>
+
+    {% include "_table.html" %}
+
+</section>
+
+<section class="panel">
+
+    <h2>Overdue Installments</h2>
+
+    {% with records = overdue %}
+
+        {% include "_table.html" %}
+
+    {% endwith %}
+
+</section>
+
+{% endblock %}

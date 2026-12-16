@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h1>Dashboard</h1>
+
+<p>Welcome, {{ session.get('full_name') }}</p>
+
+<div class="dashboard-grid">
+
+    <div class="stat-card">
+        <p>Total Customers</p>
+        <h2>{{ stats.TotalCustomers }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Total Applications</p>
+        <h2>{{ stats.TotalApplications }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Pending Applications</p>
+        <h2>{{ stats.PendingApplications }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Active Loans</p>
+        <h2>{{ stats.ActiveLoans }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Completed Loans</p>
+        <h2>{{ stats.CompletedLoans }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Approved Principal</p>
+        <h2>Rs. {{ "{:,.2f}".format(stats.TotalApprovedPrincipal) }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Payments Received</p>
+        <h2>Rs. {{ "{:,.2f}".format(stats.TotalPaymentsReceived) }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Outstanding Balance</p>
+        <h2>Rs. {{ "{:,.2f}".format(stats.TotalOutstandingBalance) }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Overdue Installments</p>
+        <h2>{{ stats.OverdueInstallments }}</h2>
+    </div>
+
+</div>
+
+{% endblock %}
